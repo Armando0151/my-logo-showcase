@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site copy, projects, packs and FAQ live in src/data/content.ts; components only render it (owner edits content without touching components).
+- Single-page site with anchor sections, as the owner explicitly requested.
+- Contact form posts to Formspree via VITE_FORMSPREE_ID; without it, falls back to a prefilled WhatsApp link so no lead is lost.
+- Never invent numbers, prices, clients or testimonials; Testimonials section renders nothing while the list is empty.
