@@ -50,7 +50,7 @@ export function Magnetic({ children, href, className, external, onClick }: { chi
 
 /** Symbole « A </> » recréé en SVG. `draw` = animation de tracé (loader) */
 export function LogoSymbol({ className, draw = false, light = true }: { className?: string; draw?: boolean; light?: boolean }) {
-  const main = light ? "var(--paper)" : "var(--navy)";
+  const main = light ? "var(--foreground)" : "var(--paper-ink)";
   const dur = 0.9;
   const pathProps = (d: number) =>
     draw
@@ -68,8 +68,8 @@ export function LogoSymbol({ className, draw = false, light = true }: { classNam
 export function SectionTitle({ eyebrow, title, dark = false, className }: { eyebrow: string; title: ReactNode; dark?: boolean; className?: string }) {
   return (
     <Reveal className={cn("mx-auto mb-14 max-w-3xl text-center", className)}>
-      <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-orange uppercase">{eyebrow}</p>
-      <h2 className={cn("text-3xl leading-tight font-bold sm:text-4xl md:text-5xl", dark ? "text-paper" : "text-navy")}>{title}</h2>
+      <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">{eyebrow}</p>
+      <h2 className={cn("text-3xl leading-tight font-bold sm:text-4xl md:text-5xl", dark ? "text-foreground" : "text-foreground")}>{title}</h2>
     </Reveal>
   );
 }
