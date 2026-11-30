@@ -10,7 +10,7 @@ let resolved: Theme = "light";
 let initialized = false;
 let switching = false;
 const listeners = new Set<() => void>();
-let snapshot = { preference, resolved };
+let snapshot: { preference: Preference; resolved: Theme } = { preference, resolved };
 const system = (): Theme => window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 const read = (): Preference => { try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : null; } catch { return preference; } };
 function emit() { snapshot = { preference, resolved }; listeners.forEach((fn) => fn()); }

@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  ScriptOnce,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -81,6 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#F8FAFC" },
+      { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#0F172A" },
       { title: "Armandev | Développement web & logiciels sur mesure" },
       { name: "description", content: "Sites professionnels, applications web et logiciels de gestion sur mesure, à San Pedro et à distance." },
       { name: "author", content: "Armand Koffi" },
@@ -108,8 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        <ScriptOnce>{`try{var t=localStorage.getItem("armandev-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`}</ScriptOnce>
         <HeadContent />
       </head>
       <body>

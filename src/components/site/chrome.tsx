@@ -6,6 +6,7 @@ import logo from "@/assets/armandev_logo.png.asset.json";
 import { defaultWaMessage, nav, site, waLink } from "@/data/content";
 import { LogoSymbol } from "./primitives";
 import { cn } from "@/lib/utils";
+import { ThemeAnnouncement, ThemeChoices, ThemeToggle } from "./theme-controls";
 
 export function Loader() {
   const [show, setShow] = useState(true);
@@ -63,6 +64,8 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <ThemeAnnouncement />
           <a href={waLink(defaultWaMessage)} target="_blank" rel="noopener noreferrer" className="bg-accent-gradient hidden rounded-full px-5 py-2.5 text-sm font-semibold text-on-accent shadow-glow transition-transform hover:scale-105 sm:inline-flex">
             Devis gratuit
           </a>
@@ -126,6 +129,7 @@ export function Footer() {
         <div>
           <img src={logo.url} alt="Armandev" loading="lazy" width={1920} height={453} className="h-10 w-auto" />
           <p className="mt-4 text-sm">{site.slogan}</p>
+          <ThemeChoices location="pied de page" />
         </div>
         <nav aria-label="Liens du pied de page" className="grid grid-cols-2 gap-2 text-sm">
           {nav.map((n) => <a key={n.href} href={n.href} className="hover:text-accent-text">{n.label}</a>)}
